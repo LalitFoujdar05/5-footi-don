@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Short Savage Queen · Official</title>
+    <!-- modern font, aggressive but clean -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- minimal icon set (just in case) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            background-image: radial-gradient(circle at 15% 30%, #1a0c14 0%, #030303 80%);
+            font-family: 'Inter', sans-serif;
+            color: #f2e9e9;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(255, 20, 100, 0.2);
+            border-radius: 42px 42px 32px 32px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 0 30px rgba(255, 0, 100, 0.1);
+        }
+
+        /* headings with attitude */
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 3.4rem;
+            line-height: 1;
+            background: linear-gradient(130deg, #ff99cc, #ff1a75);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 0 12px #ff3377;
+        }
+
+        h2 {
+            font-size: 2rem;
+            border-left: 6px solid #ff1a4f;
+            padding-left: 1rem;
+            margin: 2.5rem 0 1.5rem 0;
+            color: #fff;
+            text-shadow: 0 0 5px #ff0066;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+        }
+
+        /* savage accent colors */
+        .neon-pink {
+            color: #ff44cc;
+            text-shadow: 0 0 6px #ff1a75;
+        }
+
+        .neon-red {
+            color: #ff3b3b;
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+        /* header / crown line */
+        .official-stamp {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #ff4466;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            color: #ffb3c6;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+        }
+
+        .official-stamp i {
+            color: #ff3b6f;
+            margin-right: 6px;
+        }
+
+        .crown-symbol {
+            font-size: 1.6rem;
+        }
+
+        /* hero */
+        .hero {
+            text-align: center;
+            padding: 2rem 0.5rem 2.2rem;
+            border-bottom: 2px solid rgba(255, 80, 120, 0.4);
+            border-top: 2px solid rgba(255, 80, 120, 0.4);
+            margin-bottom: 1.2rem;
+        }
+
+        .sub {
+            font-size: 1.3rem;
+            color: #e0c0c0;
+            margin-top: 0.2rem;
+            font-weight: 400;
+            font-style: italic;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .risk-btn {
+            margin-top: 2.2rem;
+            display: inline-block;
+            background: transparent;
+            border: 2.5px solid #ff1a75;
+            color: #ff1a75;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 0.9rem 2.8rem;
+            border-radius: 60px;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            transition: 0.2s ease;
+            box-shadow: 0 0 15px rgba(255, 26, 117, 0.3);
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .risk-btn:hover {
+            background: #ff1a75;
+            color: #0a0a0a;
+            box-shadow: 0 0 32px #ff1a75;
+            border-color: #ffb3c6;
+            transform: scale(1.02);
+        }
+
+        /* cards – dark glass with sharp borders */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .analysis-card {
+            background: rgba(15, 12, 14, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid #ff3b6f;
+            border-radius: 28px;
+            padding: 2rem 1.6rem;
+            box-shadow: 8px 8px 0 rgba(255, 51, 102, 0.2);
+            transition: 0.2s;
+        }
+
+        .analysis-card:hover {
+            border-color: #ff99cc;
+            box-shadow: 12px 12px 0 #ff3366;
+        }
+
+        .card-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #ffb3cb;
+            margin-bottom: 1.4rem;
+            border-bottom: 2px dotted #ff4d6d;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .classif-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 0.5px solid #5a3a44;
+            font-size: 1.1rem;
+        }
+
+        .classif-label {
+            font-weight: 600;
+            color: #ffb0b0;
+        }
+
+        .classif-value {
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 3px #ff6699;
+        }
+
+        .savage-line {
+            margin-top: 1.8rem;
+            background: #1e1216;
+            padding: 1.2rem;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-left: 10px solid #ff0066;
+            color: #ffe6f0;
+            font-style: italic;
+        }
+
+        /* face stat circles */
+        .face-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+        }
+
+        .stat-big {
+            text-align: center;
+        }
+
+        .stat-percent {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #ff1a4f, #ff80b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #e6b3cc;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* meter table – savage level */
+        .savage-meter {
+            background: rgba(26, 13, 16, 0.9);
+            border-radius: 30px;
+            padding: 2rem;
+            border: 1px solid #ff3b5c;
+            margin: 2rem 0;
+            box-shadow: inset 0 0 20px rgba(255, 51, 102, 0.2);
+        }
+
+        .meter-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #442a30;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .meter-trait {
+            color: #ffbfd5;
+        }
+
+        .meter-level {
+            color: #ff99cc;
+            background: #2e1b20;
+            padding: 0.3rem 1.3rem;
+            border-radius: 40px;
+            font-weight: 800;
+            border: 1px solid #ff6699;
+            box-shadow: 0 0 8px #ff4d6d;
+        }
+
+        .quote-block {
+            text-align: center;
+            font-size: 1.45rem;
+            font-weight: 700;
+            padding: 2rem 1rem;
+            color: #ffe6f0;
+            background: rgba(255, 51, 102, 0.1);
+            border-radius: 50px;
+            margin: 2rem 0;
+            border: 2px dashed #ff3b6f;
+        }
+
+        /* teasing lines – grid of savage quotes */
+        .teasing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tease-card {
+            background: #0f0b0d;
+            border: 1.5px solid #ff4466;
+            padding: 1.8rem 1.2rem;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffd9e6;
+            position: relative;
+            box-shadow: 5px 5px 0 #990033;
+            transition: 0.15s;
+        }
+
+        .tease-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 10px 10px 0 #cc0052;
+            border-color: #ff99bb;
+        }
+
+        .tease-card i {
+            color: #ff80b3;
+            margin-right: 5px;
+        }
+
+        .power-move {
+            background: radial-gradient(circle at 90% 20%, #1a0f12, #0a0507);
+            border: 3px solid #ff1a4f;
+            padding: 2.8rem 2rem;
+            border-radius: 60px 20px 60px 20px;
+            margin: 3rem 0 1.8rem;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 26, 79, 0.4);
+        }
+
+        .power-move h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffe6f0;
+            text-shadow: 0 0 15px #ff3377, 0 0 30px #ff0000;
+            letter-spacing: 4px;
+        }
+
+        .power-sub {
+            font-size: 1.3rem;
+            color: #ffb6c1;
+            margin-top: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        .power-truth {
+            font-size: 1.1rem;
+            color: #ff99aa;
+            margin-top: 1.5rem;
+            background: rgba(0,0,0,0.7);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            border: 1px solid #ff1a75;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* footer – secret whipped energy */
+        .footer-obsession {
+            margin-top: 3rem;
+            text-align: right;
+            font-size: 0.95rem;
+            color: #b3828f;
+            border-top: 1px solid #661133;
+            padding-top: 1.8rem;
+            font-style: italic;
+        }
+
+        .footer-obsession strong {
+            color: #ffa3b1;
+            font-weight: 800;
+        }
+
+        /* responsive adjustments */
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem 1.2rem; }
+            h1 { font-size: 2.2rem; }
+            .power-move h3 { font-size: 2.1rem; }
+        }
+
+        /* custom bullet */
+        .short-queen-icon {
+            color: #ff4d6d;
+        }
+        
+        .small-note {
+            font-size: 0.9rem;
+            color: #dba1b0;
+            margin-top: 0.5rem;
+        }
+
+        .savage-label {
+            color: #ff9999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- official header – confident & mocking -->
+        <div class="official-stamp">
+            <span><i class="fas fa-crown crown-symbol"></i> THE OFFICIAL WEBSITE OF THE SHORT SAVAGE QUEEN</span>
+            <span><i class="fas fa-skull"></i> ego: class 5 </span>
+        </div>
+
+        <!-- HERO SECTION – massive attitude -->
+        <div class="hero">
+            <h1>SMALL IN HEIGHT.<br>MASSIVE IN ATTITUDE.</h1>
+            <div class="sub">
+                <i class="fas fa-flask"></i> Scientists are still confused how someone 5-something can carry that much ego.
+            </div>
+            <a href="#" class="risk-btn">ENTER AT YOUR OWN RISK</a>
+            <div class="small-note" style="margin-top: 1.8rem;">
+                <i class="fas fa-arrow-down" style="color: #ff6680;"></i> she already owns the domain
+            </div>
+        </div>
+
+        <!-- SECTION 1: HEIGHT ANALYSIS REPORT -->
+        <h2><i class="fas fa-ruler"></i> HEIGHT ANALYSIS REPORT</h2>
+        <div class="card-grid">
+            <div class="analysis-card">
+                <div class="card-title"><i class="fas fa-tag"></i> OFFICIAL CLASSIFICATION</div>
+                <div class="classif-row">
+                    <span class="classif-label">Category:</span>
+                    <span class="classif-value">📦 Travel Size</span>
+                </div>
+                <div class="classif-row">
+                    <span class="classif-label">Shelf Reach:</span>
+                    <span class="classif-value">🆘 Needs Backup</span>
+                </div>
+                <div class="classif-row">
+                    <span class="classif-label">Head Rest Position:</span>
+                    <span class="classif-value">🤏 Perfect for my chin</span>
+                </div>
+                <!-- savage line inside card -->
+                <div class="savage-line">
+                    <i class="fas fa-dragon"></i> “She’s short… so I can look down at her.<br> She’s savage… so she still somehow wins the argument.”
+                </div>
+            </div>
+            <!-- extra tease: short queen analysis -->
+            <div class="analysis-card">
+                <div class="card-title"><i class="fas fa-microscope"></i> BIOMETRIC SNARK</div>
+                <div style="font-size: 1.8rem; margin-bottom: 0.8rem;">📏⬇️🧠⬆️</div>
+                <div style="font-weight: 700; color: #ff99bb; margin-bottom: 0.5rem;">HEIGHT VS. SAVAGE CORRELATION:</div>
+                <p style="font-size: 1.2rem;">Negative correlation. <span style="color: #ff6699; font-weight: 800;">-0.94</span> (the shorter, the deadlier).</p>
+                <div style="margin-top: 1.5rem; background: #2a1a1f; padding: 0.9rem; border-radius: 14px;">
+                    <span style="color: #ffc0cb;">⚠️ WARNING:</span> Bending down to argue increases risk of submission.
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: ROUND FACE INVESTIGATION -->
+        <h2><i class="fas fa-circle"></i> ROUND FACE INVESTIGATION</h2>
+        <div class="analysis-card" style="margin-bottom: 1.5rem;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                    <div class="face-stats" style="margin:0; gap:1.8rem;">
+                        <div class="stat-big">
+                            <div class="stat-percent">98%</div>
+                            <div class="stat-label">ROUND</div>
+                        </div>
+                        <div class="stat-big">
+                            <div class="stat-percent">2%</div>
+                            <div class="stat-label">DANGEROUS</div>
+                        </div>
+                        <div class="stat-big">
+                            <div class="stat-percent">100%</div>
+                            <div class="stat-label">BITEABLE CHEEKS</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="font-size: 3rem; color: #ff6699;">🍎</div>
+            </div>
+            <div style="margin-top: 1.8rem; font-size: 1.4rem; font-weight: 700; border-top: 1px solid #b34d5e; padding-top: 1rem;">
+                “Looks innocent. Talks like a villain. Acts like she runs the world.”
+            </div>
+            <div style="margin-top: 1rem; color: #ffa3b1;">
+                <i class="fas fa-user-secret"></i> Verdict: round face, zero filter. Fatally cute.
+            </div>
+        </div>
+
+        <!-- SECTION 3: SAVAGE LEVEL METER (with the 5' something line) -->
+        <h2><i class="fas fa-tachometer-alt"></i> SAVAGE LEVEL METER</h2>
+        <div class="savage-meter">
+            <div class="meter-item">
+                <span class="meter-trait"><i class="fas fa-fire"></i> ATTITUDE</span>
+                <span class="meter-level">1000%</span>
+            </div>
+            <div class="meter-item">
+                <span class="meter-trait"><i class="fas fa-theater-masks"></i> DRAMA</span>
+                <span class="meter-level">CONTROLLED CHAOS</span>
+            </div>
+            <div class="meter-item">
+                <span class="meter-trait"><i class="fas fa-angry"></i> CUTE ANGER</span>
+                <span class="meter-level">ILLEGAL</span>
+            </div>
+            <div class="meter-item" style="border-bottom: none;">
+                <span class="meter-trait"><i class="fas fa-microphone-alt"></i> ROAST ABILITY</span>
+                <span class="meter-level">PROFESSIONAL</span>
+            </div>
+        </div>
+
+        <!-- iconic line: 5' something argues like 6'3 with bodyguards -->
+        <div class="quote-block">
+            <i class="fas fa-quote-left" style="color: #ff4d6d;"></i> She’s 5’ something but argues like she’s 6’3 with bodyguards. <i class="fas fa-quote-right" style="color: #ff4d6d;"></i>
+        </div>
+
+        <!-- 💬 SAVAGE TEASING LINES – YOUR DOMINANT STYLE (playful, overpowered) -->
+        <h2><i class="fas fa-comment-dots"></i> SAVAGE TEASING LINES</h2>
+        <div class="teasing-grid">
+            <div class="tease-card">
+                <i class="fas fa-chess-queen"></i> “You’re short so I don’t have to look far to see my whole world.”
+            </div>
+            <div class="tease-card">
+                <i class="fas fa-hand-paper"></i> “Your face is round so I have better grip while teasing you.”
+            </div>
+            <div class="tease-card">
+                <i class="fas fa-weight-hanging"></i> “You act tall for someone I can literally lift.”
+            </div>
+            <div class="tease-card">
+                <i class="fas fa-battery-full"></i> “Pocket-sized but ego XXL.”
+            </div>
+            <div class="tease-card">
+                <i class="fas fa-pray"></i> “God made you short so I stay humble.”
+            </div>
+            <div class="tease-card">
+                <i class="fas fa-crown"></i> “5’2” of chaos, 6’0” in delusion.”
+            </div>
+        </div>
+        
+        <!-- BONUS: one more from the brief (direct hit) -->
+        <div style="display: flex; justify-content: flex-end; margin-top: -0.5rem;">
+            <span style="background: #331f24; padding: 0.6rem 1.5rem; border-radius: 30px; border-left: 6px solid #ff3366;">
+                <i class="fas fa-skull"></i> archive: “She’s short… so I can look down at her. She’s savage… so she still wins.” 
+            </span>
+        </div>
+
+        <!-- 😏 POWER MOVE SECTION — she thinks she's savage. i let her think that. -->
+        <div class="power-move">
+            <h3>SHE THINKS SHE’S SAVAGE.</h3>
+            <div class="power-sub">I LET HER THINK THAT.</div>
+            <div class="power-truth">
+                <i class="fas fa-heart" style="color: #ff99cc;"></i> (Truth: She owns me.) <i class="fas fa-heart" style="color: #ff99cc;"></i>
+            </div>
+            <div style="margin-top: 1.4rem; color: #ffb3c6; font-size: 1rem; letter-spacing: 3px;">
+                ⚡ DOMINANT? I PRETEND. SHE PRETENDS I DON'T NOTICE. ⚡
+            </div>
+        </div>
+
+        <!-- hidden but visible: the real control -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin: 2rem 0 0.5rem;">
+            <div style="background: #1c1316; padding: 0.8rem 1.5rem; border-radius: 40px; border: 1px dashed #ff6680;">
+                <i class="fas fa-chart-line"></i> Obsession level: <span style="color:#ff99cc; font-weight:800;">unbounded</span>
+            </div>
+            <div style="background: #1c1316; padding: 0.8rem 1.5rem; border-radius: 40px; border: 1px dashed #ff6680;">
+                <i class="fas fa-arrow-down"></i> Control status: <span style="color:#ff99cc; font-weight:800;">she owns the repo</span>
+            </div>
+        </div>
+
+        <!-- FOOTER with whipped but confident tone -->
+        <div class="footer-obsession">
+            <span><i class="fas fa-dragon"></i> The Official Short Savage Queen Archives — documented with secret obsession.</span><br>
+            <span style="color: #d97b93;">maintain eye contact. don’t smile too much. she knows.</span>
+            <strong style="display: block; margin-top: 0.8rem; font-size: 1.1rem;">“I trained you well.” – <span style="color: #ff99bb;">you, probably</span></strong>
+        </div>
+
+        <!-- micro interaction: invisible signature of a whipped king -->
+        <div style="text-align: center; margin-top: 1.2rem; color: #6e4a52; font-size: 0.8rem;">
+            <i class="fas fa-shield-alt"></i> website classified — queen's order
+        </div>
+    </div>
+    <!-- container end -->
+    <!-- STRATEGY NOTE (not displayed but understood): maintain eye contact, act serious, let her react first. -->
+</body>
+</html>
